@@ -109,8 +109,27 @@ The AI agent, semantic vector search, inventory reservations, and order state ma
 | **WhatsApp Cloud API** | **Active (Production)** | Meta Cloud Graph API + Webhooks | Voice notes, media, interactive buttons, catalog lists, 24h customer window policy |
 | **Instagram Direct** | **Ready via Adapter** | Meta Graph API (Messenger platform) | DM product inquiry, story mentions, image recognition, order assembly |
 | **Facebook Messenger** | **Ready via Adapter** | Meta Graph API Webhooks | Standard text, carousels, customer checkout links |
-| **Web Live Chat** | **Built-in (`WEB`)** | REST & WebSocket Widget | Website customer chat, synchronized with the merchant's shared inbox |
+| **Browser Chat Demo** | **Optional (`WEB`)** | REST | Guided sample-store chat, checkout preview, and merchant inbox handoff |
 | **Telegram / SMS** | **Extensible** | Bot API / Twilio | Standard two-way conversational commerce |
+
+### Try the browser chat demo
+
+The public `/demo` page uses a dedicated Trail Supply sample store. Reviewers can compare products, check stock, build a basket, and preview a checkout without a login, model API key, or WhatsApp credentials. Checkout uses the order service to verify prices and stock, then rolls back the preview. The **Inbox** view shows that browser session's recorded messages and agent activity.
+
+With Docker Compose, enable the demo, bring up the stack, then migrate and seed the database. In PowerShell, run:
+
+```powershell
+$env:DEMO_ENABLED = "true"
+docker compose up -d --build
+docker compose exec backend alembic upgrade head
+docker compose exec backend python -m app.modules.demo.seed
+```
+
+Open [localhost:3000/demo](http://localhost:3000/demo). Try **Compare the daypack and flask**, add the flask to the basket, then select **Preview checkout**. The sample receipt appears in the chat. Select **Inbox** to inspect the activity or request a staff handoff.
+
+To try an actual staff reply, run the seed command with `--staff-email` and a new email address you control. It prompts for a password and creates an account scoped to Trail Supply. Sign in to the dashboard with that account, open **Inbox**, and reply after requesting a handoff in the browser. Use **Refresh** in the browser demo's inbox view to see the reply.
+
+For a deployment without Compose, set `DEMO_ENABLED=true` for the API, run `alembic upgrade head`, and run `python -m app.modules.demo.seed` from the backend environment. Set `NEXT_PUBLIC_API_URL` to the browser-accessible API base before building the frontend and include the web origin in `ALLOWED_ORIGINS`. Apply request rate limits to the public demo API at your hosting gateway. Guided mode is the default. `DEMO_LIVE_AI=true` uses the backend's configured model provider and may incur usage charges.
 
 ---
 

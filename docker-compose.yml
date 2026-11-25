@@ -79,7 +79,8 @@ services:
       # Internal Docker network hostname 'redis'
       - REDIS_URL=redis://redis:6379/0
       - JWT_SECRET=chatrio-super-secure-production-key-change-in-prod-32chars
-      - ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      - DEMO_ENABLED=${DEMO_ENABLED:-false}
     ports:
       - "8000:8000"
     depends_on:
@@ -97,11 +98,12 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api/v1}
     container_name: chatrio-frontend
     restart: unless-stopped
     environment:
       - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
     ports:
       - "3000:3000"
     depends_on:

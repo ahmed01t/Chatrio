@@ -35,9 +35,11 @@ COPY --from=deps /app/node_modules ./node_modules
 # Copy full application source code
 COPY . .
 
-# Set build-time environment variable to optimize Next.js compilation
+# Next.js inlines the browser-visible API URL during the build.
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
 ENV NEXT_TELEMETRY_DISABLED=1 \
-    NODE_ENV=production
+    NODE_ENV=production \
+    NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
 
 # Compile the Next.js production build (.next directory)
 RUN npm run build

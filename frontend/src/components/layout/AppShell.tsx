@@ -34,7 +34,9 @@ export function AppShell({ children }: { children: React.ReactNode }): JSX.Eleme
   }, [pathname, isAuthenticated, isLoading, welcomePending, consumeWelcomeTransition]);
 
   let content: React.ReactNode;
-  if (isAuthPage) {
+  if (pathname === "/demo") {
+    content = children;
+  } else if (isAuthPage) {
     content = (
       <div className="min-h-screen" style={{ color: "var(--ink)" }}>
         {children}

@@ -85,6 +85,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     # Mount API v1 router
+    app.state.settings = current_settings
     app.include_router(api_v1_router, prefix=current_settings.API_V1_PREFIX)
 
     return app

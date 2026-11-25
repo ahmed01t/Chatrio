@@ -73,6 +73,9 @@ export default function LoginPage(): JSX.Element {
         <p className="mt-5 text-sm text-ink-500">
           New to Chatrio? <Link href="/register" className="font-semibold text-accent hover:text-accent-hover">Create an account</Link>
         </p>
+        <Link href="/demo" className="mt-3 inline-block text-sm font-semibold text-accent hover:text-accent-hover">
+          Try the shopping assistant demo
+        </Link>
       </div>
     </AuthFrame>
   );

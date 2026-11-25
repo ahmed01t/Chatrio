@@ -33,3 +33,22 @@ html.dark {
   --channel-other: #9BB9EA; --channel-other-soft: #253348;
   --channel-attention: #E8C073;
 }
+
+:root {
+  --trail-canvas: #f1f3ed;
+  --trail-paper: #fcfdfa;
+  --trail-surface: #f6f8f3;
+  --trail-ink: #17271f;
+  --trail-muted: #46594f;
+  --trail-border: #d3dbd2;
+  --trail-control-border: #788a7c;
+  --trail-dark: #183328;
+  --trail-dark-hover: #244939;
+  --trail-light: #f6fbf2;
+  --trail-green: #dcebdc;
+  --trail-mint: #d8ecd3;
+  --trail-copper: #f1e2ce;
+  --trail-warning: #7a3528;
+  --trail-warning-bg: #f8ece6;
+  --trail-focus: #317847;
+}

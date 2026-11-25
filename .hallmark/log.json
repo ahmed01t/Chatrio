@@ -1,6 +1,23 @@
 [
  {
   "scope": "app",
+  "shape": "Split chat and store tools",
+  "theme": "Custom, Trail Supply forest and mint",
+  "axes": "light/grotesk/chromatic-green",
+  "hero": "store introduction above the chat",
+  "nav": "Chatrio wordmark and merchant sign-in",
+  "footer": "sample-use note by the composer",
+  "imagery": "working storefront and conversation controls",
+  "photos": [],
+  "entry": "frontend/src/app/demo/page.tsx",
+  "fingerprint": "chatrio-trail-supply-web-chat",
+  "sections": ["chat", "catalog", "basket", "inbox"],
+  "signature": "a storefront chat paired with its merchant inbox",
+  "waived": [],
+  "prompt": "Implement a browser chat demo with unique features"
+ },
+ {
+  "scope": "app",
   "shape": "Operations overview",
   "theme": "Coral structure, Chatrio indigo identity",
   "axes": "left-biased",

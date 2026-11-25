@@ -147,6 +147,9 @@ class Settings(BaseSettings):
         description="Default AI assistant persona name",
     )
 
+    DEMO_ENABLED: bool = False
+    DEMO_LIVE_AI: bool = False
+
     @property
     def cors_origins(self) -> list[str]:
         """Converts the comma-separated ALLOWED_ORIGINS string into a clean Python list."""
