@@ -46,9 +46,7 @@ if TYPE_CHECKING:
 JSONType = JSONB().with_variant(JSON(), "sqlite")
 
 
-# ==============================================================================
-# Enums
-# ==============================================================================
+
 class ConversationStatus(StrEnum):
     """Lifecycle state of a conversation."""
 
@@ -81,7 +79,7 @@ class MessageDirection(StrEnum):
     INBOUND = "INBOUND"
     OUTBOUND = "OUTBOUND"
 
-
+# message content type class
 class MessageContentType(StrEnum):
     """Format and type of the message content."""
 
