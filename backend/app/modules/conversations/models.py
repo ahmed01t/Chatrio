@@ -80,6 +80,7 @@ class MessageDirection(StrEnum):
     OUTBOUND = "OUTBOUND"
 
 # message content type class
+
 class MessageContentType(StrEnum):
     """Format and type of the message content."""
 
